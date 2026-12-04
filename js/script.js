@@ -12,20 +12,59 @@ let seconds = 10;
 let timeoutId = null;
 let intervalId = null;
 
-// TODO 1. После нажатия запланируйте сообщение через 2000 мс.
-// Сохраните идентификатор setTimeout в timeoutId.
+// Задание 1: отложенное сообщение через 2000 мс
 delayButton.addEventListener("click", () => {
+  clearTimeout(timeoutId);
   delayedText.textContent = "Ожидаем сообщение...";
+
+  timeoutId = setTimeout(() => {
+    delayedText.textContent = "Сообщение появилось через 2 секунды!";
+    timeoutId = null;
+  }, 2000);
 });
 
-// TODO 2. Запустите setInterval с интервалом 1000 мс.
-// Каждую секунду уменьшайте seconds на 1 и обновляйте secondsText.
-// При достижении 0 остановите интервал через clearInterval().
-// Не допускайте запуска второго интервала, пока работает первый.
-startButton.addEventListener("click", () => {});
+// Задания 2 и 3: обратный отсчёт с защитой от повторного запуска
+startButton.addEventListener("click", () => {
+  if (intervalId !== null) {
+    return;
+  }
 
-// TODO 3. Остановите текущий интервал, но сохраните число секунд.
-pauseButton.addEventListener("click", () => {});
+  if (seconds <= 0) {
+    seconds = 10;
+    secondsText.textContent = seconds;
+  }
 
-// TODO 4. Отмените оба таймера и восстановите исходное состояние.
-resetButton.addEventListener("click", () => {});
+  status.textContent = "Идёт обратный отсчёт...";
+
+  intervalId = setInterval(() => {
+    seconds -= 1;
+    secondsText.textContent = seconds;
+
+    if (seconds <= 0) {
+      clearInterval(intervalId);
+      intervalId = null;
+      status.textContent = "Время вышло! Отсчёт завершён.";
+    }
+  }, 1000);
+});
+
+// Задание 4: пауза без сброса секунд
+pauseButton.addEventListener("click", () => {
+  clearInterval(intervalId);
+  intervalId = null;
+  status.textContent = "Пауза";
+});
+
+// Задание 5: полный сброс таймеров и исходных значений
+resetButton.addEventListener("click", () => {
+  clearTimeout(timeoutId);
+  clearInterval(intervalId);
+
+  timeoutId = null;
+  intervalId = null;
+  seconds = 10;
+
+  secondsText.textContent = seconds;
+  delayedText.textContent = "Нажмите кнопку, чтобы увидеть сообщение";
+  status.textContent = "Готов к запуску";
+});
