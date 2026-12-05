@@ -1,0 +1,1 @@
+setTimeout(()=>document.getElementById('msg').textContent='Прошла 1 секунда',1000); let n=0; const t=setInterval(()=>{n++; document.getElementById('c').textContent=n; if(n>=10) clearInterval(t);},1000); document.getElementById('stop').onclick=()=>clearInterval(t);
